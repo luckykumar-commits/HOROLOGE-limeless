@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", sans-serif;
+
+  --color-primary: #0B0B0B;
+  --color-secondary: #C6A962;
+  --color-accent: #F5E6BE;
+  
+  --color-gold-gradient: linear-gradient(135deg, #C6A962 0%, #A68942 100%);
+}
+
+@layer base {
+  body {
+    @apply bg-primary text-white font-sans selection:bg-secondary selection:text-primary;
+    cursor: none;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-center;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10;
+  }
+  
+  .gold-text {
+    @apply bg-clip-text text-transparent bg-[var(--color-gold-gradient)];
+  }
+
+  .gold-border {
+    @apply border border-secondary/30 hover:border-secondary transition-colors duration-500;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom Cursor Styles */
+.custom-cursor {
+  width: 8px;
+  height: 8px;
+  background: var(--color-secondary);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s ease;
+}
+
+.custom-cursor-outline {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(198, 169, 98, 0.3);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease;
+}
+
+.cursor-hover .custom-cursor-outline {
+  transform: scale(1.5);
+  background: rgba(198, 169, 98, 0.1);
+  border-color: var(--color-secondary);
+}
